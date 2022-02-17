@@ -1,4 +1,6 @@
-SimpleGANTrainer is an object designed to train, store, and evaluate simple GANs. That is to say, any GAN with one generator and one discriminator where the generator is directly trained from the output from the discriminator.
+## Introduction
+
+SimpleGANTrainer is an object designed to train, store, and evaluate simple GANs, where a simple GAN is any GAN with one generator and one discriminator where the generator is directly trained from the output from the discriminator.
 The Trainer object is designed to be able to train any GAN which meets this description, and automatically keep track of selected metrics during training so as to easily review the training process.
 This tutorial will show how to create and train a simple GAN using the Trainer object, and will go over some ways to use the Trainer object’s functionality in more advanced ways.
 
