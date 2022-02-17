@@ -12,6 +12,8 @@ The Trainer object requires some setup before it can be created. In particular, 
 ### Environment Setup
 The package requires pandas, numpy, matplotlib, and pytorch. To install pytorch, follow the directions at: https://pytorch.org/get-started/locally/
 
+#### subheader
+
 Numpy, pandas, and matplotlib can be installed via pip, but will also be installed automatically on installing the package. The package can be installed via pip by running the command: `pip install git+https://github.com/deoliveirajoshua/pytorch_GAN_package.git`
 ### Imports
 First, we need to import the packages we plan on using.
