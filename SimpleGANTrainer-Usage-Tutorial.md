@@ -17,6 +17,8 @@ The Trainer object requires some setup before it can be created. In particular, 
 * A ToTrain object
 * The desired positive result threshold for the discriminator, used for calculating certain metrics
 
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
+
 ### Environment Setup
 The package requires pandas, numpy, matplotlib, and pytorch. To install pytorch, follow the directions at: https://pytorch.org/get-started/locally/
 
@@ -30,6 +32,8 @@ import torch
 import torch.nn as nn
 import numpy as np
 ```
+
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
 
 
 ### Designing the GAN
@@ -76,6 +80,8 @@ dis = Discriminator()
 ```
 
 The Trainer object stores the models in its models dictionary. Specifically, the models dictionary is of the form: `{“G”:generator, “D”:discriminator}`. The models are kept in training mode normally, though the discriminator is set to eval mode while training the generator, and the `eval(model, in_dat)` function sets the specified model to eval mode before evaluating, and returns it to train mode afterwards.
+
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
 
 ### Optimizers and Loss Functions
 
@@ -124,6 +130,8 @@ def batch_from_data(batch_size, dev):
 Both the latent space and dataset functions take the parameters `(batch_size, device)`. The `batch_size` parameter determines the size of the batch, and the device parameter is the device on which the tensors are created.
 The functions must output a tensor of the shape `(batch_size, input_size)` - the outputs of the latent space and dataset functions are passed directly into the generator and discriminator respectively.
 
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
+
 ### Device
 
 The Trainer object supports training on any device visible to PyTorch. We want to train on the GPU, so we use:
@@ -136,15 +144,18 @@ If we do not have a GPU, we would use:
 # train without GPU
 GAN_DEVICE = "cpu"
   ```
+
 ### ToTrain Object
 
 ToTrain objects are objects designed to determine which model to train during the training process. The package comes with a number of built-in ToTrain objects, and they are designed to be as easy as possible to build your own custom ToTrain object.
 Our GAN just uses the Two-Five Rule ToTrain object, which trains the generator for two epochs then trains the discriminator for five epochs.
 
+
 ### Discriminator Positive Threshold
 
 The Trainer object allows the user to specify the threshold above which output from the discriminator is considered to be positive. This only impacts calculation of certain metrics (precision, recall, and false positive rate specifically), and does not affect training.
 By default, this parameter is set to 0.5 if not specified. This is fine for our purposes, and so we do not set this parameter.
+
 
 ### Creating the Trainer Object
 
@@ -153,6 +164,9 @@ All that is left to do is to create the trainer object. This is done by:
 # trainer object creation
 gan = SimpleGANTrainer(gen, dis, lat_space, batch_from_data, gen_loss, dis_loss, gen_opt, dis_opt, device, sw)
 ```
+
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
+
 ## Training the GAN
 
 With our Trainer object created, we can now train it at will. To train a GAN, call the `.train(epochs, batch_size)` function:
@@ -179,6 +193,8 @@ is equivalent to
 gan.train(7, 16)
 ```
 
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
+
 ## Evaluating the Models
 
 The model objects can be directly accessed through the models dictionary. The Trainer object also has the `.eval(model, in_dat)` function, or the `.eval_generator(in_dat)` and `.eval_discriminator(in_dat)` functions (which just call `self.eval(“G”, in_dat)` and `self.eval(“D”, in_dat)` respectively).
@@ -197,6 +213,8 @@ print(gan.models["G"](lat_space(16, device)))
 gan.models["G"].train()
 ```
 
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
+
 ### Evaluating on a Different Device
 
 The Trainer object supports moving the models to different devices, so it’s possible to use Trainer objects to train and evaluate models on different devices. Use the `.models_to(new_device)` function to send all models to the specified device.
@@ -209,6 +227,8 @@ gan.train(7000, 16)
 print(gan.eval_generator(lat_space(16, device)))
 gan.loss_by_epoch_d()
 ```
+
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
 
 ## Visualizing Training
 
@@ -223,6 +243,8 @@ Shows a graph of the Wasserstein distance of the generator per epoch. Called wit
 ### Epochs Trained
 
 Returns the total number of epochs which the specified model was trained. Called with `.epochs_trained(model)`
+
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
 
 ## Saving and Loading
 Trainer objects can save and load checkpoints by using the `soft_save(path)` and `soft_load(path)` functions respectively. These functions use pickle - **only attempt to load checkpoints from a trusted source.**
@@ -245,3 +267,5 @@ g_opt = torch.optim.Adam(gen.parameters(), lr=0.001)
 d_opt = torch.optim.Adam(dis.parameters(), lr=0.001)
 gan2 = SimpleGANTrainer(gen, dis, lat_space, batch_from_data, None, None, g_opt, d_opt, “cuda”, None)
 ```
+
+[[Back to top|SimpleGANTrainer-Usage-Tutorial#Introduction]]
